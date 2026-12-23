@@ -1,0 +1,37 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Emscripten SDK, if you keep a copy inside the repo
+emsdk/
+
+# Web app
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Audio is generated or kept compressed.
+# Rendered test audio can be regenerated with eval/render_audio.py.
+# Commit short FLAC or Opus files instead of WAV. A small WAV test fixture
+# can live in engine/tests/data/ (exception below).
+*.wav
+!engine/tests/data/*.wav
+
+# Editors and OS files
+.vs/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log

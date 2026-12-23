@@ -1,0 +1,14 @@
+# Use LF line endings in the working tree on every platform, so Windows and
+# Linux CI see the same bytes (labels and JSON are compared in tests).
+* text=auto eol=lf
+
+# Binary files
+*.mid binary
+*.wav binary
+*.flac binary
+*.opus binary
+*.mp3 binary
+*.sf2 binary
+*.png binary
+*.gif binary
+*.wasm binary
