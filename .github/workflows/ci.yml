@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: Engine (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Release
+            flags: -DCMAKE_BUILD_TYPE=Release
+          - name: Debug with ASan and UBSan
+            flags: -DCMAKE_BUILD_TYPE=Debug -DCHORDINGO_SANITIZE=ON
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build ${{ matrix.flags }} -DCHORDINGO_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  eval:
+    name: Python tools and test data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: eval/requirements.txt
+
+      - name: Install FluidSynth and a General MIDI SoundFont
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth fluid-soundfont-gm
+
+      - name: Install Python dependencies
+        run: pip install -r eval/requirements.txt
+
+      # Includes the render smoke test (MIDI to WAV through FluidSynth) and the
+      # check that the committed labels match the manifest.
+      - name: Test
+        run: python -m pytest eval -v
