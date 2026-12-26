@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chordingo: WebAssembly FFT spike</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+      pre { background: #f4f4f5; padding: 1rem; border-radius: 6px; white-space: pre-wrap; }
+      body[data-status='pass'] h1::after { content: ' ✔'; color: #15803d; }
+      body[data-status='fail'] h1::after { content: ' ✘'; color: #b91c1c; }
+    </style>
+  </head>
+  <body data-status="running">
+    <h1>WebAssembly FFT spike</h1>
+    <p>A C++ FFT, built with Emscripten, called from this page.</p>
+    <pre id="out">Loading the module...</pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

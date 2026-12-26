@@ -1,0 +1,24 @@
+{
+  "name": "chordingo-wasm-fft-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Day 2 spike: C++ compiled to WebAssembly with Emscripten, called from a Vite page.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

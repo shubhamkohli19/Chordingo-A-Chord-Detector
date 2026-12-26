@@ -74,7 +74,8 @@ chordingo/
   web/         Vite + React + TypeScript app; the engine runs in a Web Worker
   eval/        Python: test-audio rendering, WCSR evaluation, ablation, librosa reference
   data/        MIDI, labels, short recordings
-  docs/        results, design notes, demo GIF
+  docs/        plan, recording guide, results, design notes, demo GIF
+  spikes/      throwaway experiments, for example the first WebAssembly build
   .github/workflows/
 ```
 
@@ -105,23 +106,44 @@ python eval/make_dataset.py      # regenerate the MIDI files and labels
 python eval/render_audio.py      # render audio (needs FluidSynth, see data/README.md)
 ```
 
+Scoring. Any detector that writes one `<clip>.lab` per clip into a folder can be scored:
+
+```
+python eval/evaluate.py --est-dir out/lab                    # development clips, per clip and per group
+python eval/evaluate.py --est-dir out/lab --json out.json --crosscheck   # also save the numbers and re-check with mir_eval
+python eval/evaluate.py --ref a.lab --est b.lab              # one pair of files
+```
+
+The test clips are only scored with `--split test --final`, so they cannot be used by accident while tuning.
+
+Your own recordings (see [docs/RECORDING.md](docs/RECORDING.md)):
+
+```
+python eval/check_recording.py r01          # does the chord sheet match the audio?
+python eval/make_recording_labels.py        # chord sheets -> .lab files
+```
+
+### WebAssembly spike
+
+`spikes/wasm-fft/` builds a small C++ FFT to WebAssembly with Emscripten and calls it from a Vite page. It is a throwaway experiment that checks the toolchain before the engine depends on it. Steps are in [spikes/wasm-fft/README.md](spikes/wasm-fft/README.md).
+
 ### Still to come
 
-- WebAssembly build: TBD
+- WebAssembly build of the engine: TBD
 - Web app (development and production): TBD
-- Evaluation script and ablation: TBD
+- Ablation runs: TBD (the scoring script is in place)
 
 ## Tests and CI
 
 - Engine: GoogleTest. Today it covers the chord label type; FFT bin placement, chroma, templates, Viterbi, key detection, transposition and capo get tests as they are written.
-- Python tools: pytest (music-theory helpers, dataset generator, committed labels in sync with the manifest, FluidSynth render check).
+- Python tools: pytest (music-theory helpers, dataset generator, committed labels in sync with the manifest, FluidSynth render check, label reader, the WCSR scorer checked against `mir_eval` on hand-worked and random cases, chord sheets, recording checks).
 - App: Vitest (transposition and capo logic, timeline).
 - CI (GitHub Actions): native build and tests, WebAssembly build, native-vs-WebAssembly golden test, web tests, deploy.
 
 ## Test data
 
 - Synthetic: chord progressions written as MIDI and rendered with FluidSynth, using several instruments from one General MIDI SoundFont, FluidR3_GM (MIT license). Details are in [data/README.md](data/README.md).
-- Recordings: my own guitar and voice, recorded against a click track, so labels come from the chord-per-bar notes rather than hand annotation.
+- Recordings: my own guitar and voice, recorded against a click track, so labels come from the chord-per-bar notes rather than hand annotation. How they are made and checked is in [docs/RECORDING.md](docs/RECORDING.md).
 - Labels are `.lab` files (start, end, chord) in the Harte style, for example `C:maj`, `A:min`, `N`.
 - No commercial recordings are included.
 

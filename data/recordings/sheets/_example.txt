@@ -1,0 +1,21 @@
+# Example chord sheet. Copy it to r01.txt (in this folder) and edit the copy.
+# Files whose names start with an underscore are examples: the tools skip them.
+#
+# The file name is the clip id: r01.txt goes with data/recordings/audio/r01.flac
+# and produces data/recordings/lab/r01.lab.
+
+title: Pop strum in G, four chords          # optional, free text
+group: guitar                               # guitar, or guitar_voice if you sing over it
+split: dev                                  # dev or test. Decide now, before you see any results.
+bpm: 90                                     # the click you played to
+beats_per_bar: 4                            # optional, default 4
+lead_in: 2.67                               # seconds from the start of the audio to the first bar line
+                                            # (four clicks at 90 bpm last 4 x 0.667 = 2.67 s)
+capo: 0                                     # optional. With a capo, write the shapes you play;
+                                            # the labels use the chords that sound.
+
+# One bar between each pair of | marks. Several chords in a bar share it equally
+# (2 chords in 4/4: two beats each). 7ths count as their triad. N means nothing is played.
+| G | D | Em | C |
+| G | D | Em | C |
+| G | D | Em C | G |

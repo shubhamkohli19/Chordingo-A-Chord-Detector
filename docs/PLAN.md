@@ -24,7 +24,7 @@ Tick boxes as you go. Each day ends with a "Done when" line. If you cannot meet 
 ## Git workflow
 
 - Work directly on `main`; it is a solo project. CI runs on every push. If CI is red, fix it before starting the next day.
-- **At least one commit per day**, made when that day's "Done when" line is true, with a message like `Day 4: chromagram, templates, first ablation row`. Smaller commits during the day are fine.
+- **At least one commit per day**, made when that day's "Done when" line is true, with a short one-line message that says what changed, for example `Add chromagram and chord templates`. The `day-NN` tag carries the day number. Smaller commits during the day are fine.
 - Tag each finished day (`day-04`, for example), so any ablation row can be reproduced from the tag that produced it.
 - Commit the small ablation output files (the CSV or JSON the evaluation script writes) in the same commit as the code that produced them. Then every number in the README traces back to a commit.
 - Do not squash the days together. A readable day-by-day history is part of the portfolio.
@@ -46,11 +46,13 @@ Tick boxes as you go. Each day ends with a "Done when" line. If you cannot meet 
 Status: 30 clips with MIDI and labels are in `data/synthetic/`, and all 30 render. Left: save `ci.yml` as `.github/workflows/ci.yml` (the file tools cannot write that folder), replace `[YOUR NAME]` in `LICENSE`, and get the first green CI run.
 
 ### Day 2: recordings, evaluation script, WebAssembly spike
-- [ ] Record 6 or more guitar clips against a click (phone mic is fine); note BPM and the chord per bar; generate `.lab` from the notes
-- [ ] `evaluate.py`: reads reference and estimate `.lab`, computes WCSR, matches `mir_eval` on a few hand-made cases
-- [ ] 2 to 3 hour Emscripten spike: a trivial FFT built to WebAssembly and called from a Vite page
+- [ ] Record 6 or more guitar clips against a click (phone mic is fine); note BPM and the chord per bar; generate `.lab` from the notes (guide: `docs/RECORDING.md`; tools: `eval/check_recording.py` and `eval/make_recording_labels.py`)
+- [x] `eval/evaluate.py`: reads reference and estimate `.lab`, computes WCSR, matches `mir_eval` on hand-made and random cases
+- [ ] 2 to 3 hour Emscripten spike: a trivial FFT built to WebAssembly and called from a Vite page (`spikes/wasm-fft`; tick this when the page shows PASS on your machine)
 
 **Done when:** the evaluation script and `mir_eval` agree, and the spike page prints an FFT result.
+
+Status: the scorer, the recording tools and the spike are written and tested on Linux (209 Python tests; 5 Vitest tests; the page shows PASS in headless Chrome). Left for you: record at least 6 clips and write their sheets, and run the spike on your own machine.
 
 ### Day 3: STFT
 - [ ] Core takes float samples; WAV reading lives in the CLI only
@@ -150,3 +152,5 @@ Never cut: tests and CI, ablation rows 1 to 4, the demo flow.
 
 ## Notes
 Use this space for daily notes, what slipped, and parameter values you settled on.
+
+**Day 2.** Scoring rules, settled while checking against `mir_eval`: only the time span of the reference counts; where the estimate does not cover the start or the end of it, the missing part counts as "N"; gaps and overlaps inside a `.lab` file are errors, because tools disagree about how to fill them (`mir_eval` repeats the previous label across a gap). The test clips need `--final`. Recording sheets use bpm, `lead_in`, bars and an optional capo; the labels are the chords that sound.
